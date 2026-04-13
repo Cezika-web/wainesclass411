@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Waine — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff;
+    }
+
+    .row-student{
+      background:#e8f7ef;
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Vocabulário com vídeo, octopus, sleep hygiene e rotina</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Waine &nbsp;•&nbsp;
+            <strong>Data:</strong> 04/11/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Aula com vocabulário em vídeo sobre octopus, expressões com have, discussão sobre sono, hábitos e impacto do bad sleep no dia a dia.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Nesta aula, começamos retomando rapidamente o pós-aula anterior e a nova área de estudos que o professor montou para você. Também houve uma conversa curta sobre o equilíbrio de <strong>talk time</strong>, com o professor reforçando que o objetivo agora é fazer você explorar mais e falar cada vez mais durante a aula. Em seguida, vocês entraram em uma <strong>vocabulary class</strong> baseada em vídeo, com foco em entender palavras dentro de contexto real, em vez de decorar listas isoladas.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              O vídeo da aula girou em torno de <strong>crab fishing</strong> e principalmente do <strong>octopus</strong>. Antes de assistir, vocês revisaram várias palavras-chave como <em>bait</em>, <em>crab trap</em>, <em>sink</em>, <em>sit back</em>, <em>wander</em>, <em>graveyard</em>, <em>slug</em>, <em>snail</em>, <em>clam</em>, <em>neurons</em>, <em>tentacles</em> e <em>poaching</em>. O trabalho foi todo baseado em explicar o que acontecia no vídeo usando essas palavras, o que ajudou bastante a conectar vocabulário, contexto e construção de frases.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Um ponto importante foi a discussão sobre a inteligência do polvo. Vocês falaram sobre o fato de o animal resolver problemas, escapar de armadilhas, usar camuflagem, soltar tinta e surpreender pescadores. A estrutura <em>set apart</em> apareceu com destaque nessa parte, especialmente para mostrar que certas habilidades do <em>octopus</em> o diferenciam dos outros animais do fundo do mar. O professor também aproveitou para revisar o uso correto de <strong>it</strong> para se referir ao animal, em vez de <em>him</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Depois, a aula mudou para um tema mais pessoal: <strong>sleep hygiene</strong>, sono, café, rotina e o impacto do <em>bad sleep</em> nas decisões e no humor. Vocês discutiram quanto tempo você dorme, o histórico com <em>trading</em> de madrugada, o hábito de bloquear a plataforma para evitar recaídas e como dormir mal afeta sua produtividade, paciência, decisões e segurança no trânsito. O professor também conectou esse tema com o vocabulário do vídeo sobre sono, como <em>irritable</em>, <em>anxiety</em>, <em>depression</em>, <em>accidents</em>, <em>injuries</em> e <em>dementia</em>.
+            </p>
+            <p style="margin:0;">
+              Na parte final, vocês falaram sobre <strong>take a nap</strong>, rotina de descanso e a diferença entre um hábito útil e algo que pode virar dependência da rotina. O professor também puxou a estrutura <strong>be used to</strong>, mostrando que, se alguém se acostuma com uma soneca todo dia, depois pode sentir dificuldade para trabalhar quando não tem esse descanso. A aula fechou com uma discussão bem prática sobre o risco real de dirigir com sono, incluindo um relato pessoal do professor e o seu, o que deixou o tema ainda mais concreto e relevante.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>have no idea</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) não faço ideia</em><br>
+                <small>I have no idea how to solve this.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>set apart</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) diferenciar / destacar</em><br>
+                <small>Its problem-solving skills set the octopus apart.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Vocabulário do vídeo</h3>
+            <ul>
+              <li><strong>bait</strong> – isca</li>
+              <li><strong>crab trap / crab pot</strong> – armadilha para caranguejo</li>
+              <li><strong>sink</strong> – afundar</li>
+              <li><strong>sit back</strong> – relaxar / esperar com calma</li>
+              <li><strong>wander</strong> – andar / vagar</li>
+              <li><strong>clue</strong> – pista</li>
+              <li><strong>have no idea</strong> – não fazer ideia</li>
+              <li><strong>graveyard</strong> – cemitério</li>
+              <li><strong>slug</strong> – lesma</li>
+              <li><strong>snail</strong> – caracol</li>
+              <li><strong>clam</strong> – molusco / marisco tipo ostra</li>
+              <li><strong>crustacean</strong> – crustáceo</li>
+              <li><strong>neurons</strong> – neurônios</li>
+              <li><strong>tentacles</strong> – tentáculos</li>
+              <li><strong>poaching</strong> – caça / pesca ilegal / roubo de animal</li>
+              <li><strong>seafloor</strong> – fundo do mar</li>
+              <li><strong>camouflage</strong> – camuflagem / camuflar</li>
+              <li><strong>ink</strong> – tinta</li>
+              <li><strong>escape</strong> – escapar</li>
+              <li><strong>problem-solving skills</strong> – habilidades de resolução de problemas</li>
+              <li><strong>set apart</strong> – destacar / diferenciar</li>
+            </ul>
+
+            <h3>Sono, rotina e hábitos</h3>
+            <ul>
+              <li><strong>sleep hygiene</strong> – higiene do sono</li>
+              <li><strong>poor sleeper</strong> – pessoa que dorme mal</li>
+              <li><strong>bad sleep</strong> – sono ruim / dormir mal</li>
+              <li><strong>rested</strong> – descansado</li>
+              <li><strong>take a nap</strong> – tirar uma soneca</li>
+              <li><strong>nap</strong> – soneca</li>
+              <li><strong>after lunch</strong> – depois do almoço</li>
+              <li><strong>at midnight</strong> – à meia-noite</li>
+              <li><strong>coffee</strong> – café</li>
+              <li><strong>irritable</strong> – irritável</li>
+              <li><strong>anxiety</strong> – ansiedade</li>
+              <li><strong>depression</strong> – depressão</li>
+              <li><strong>accidents</strong> – acidentes</li>
+              <li><strong>injuries</strong> – lesões / ferimentos</li>
+              <li><strong>dementia</strong> – demência</li>
+              <li><strong>quiet, cool and dark</strong> – silencioso, fresco e escuro</li>
+            </ul>
+
+            <h3>Outras palavras e expressões úteis</h3>
+            <ul>
+              <li><strong>trading</strong> – trading / operação financeira</li>
+              <li><strong>platform</strong> – plataforma</li>
+              <li><strong>block the app</strong> – bloquear o aplicativo</li>
+              <li><strong>avoid</strong> – evitar</li>
+              <li><strong>under control</strong> – sob controle</li>
+              <li><strong>shoulder</strong> – acostamento</li>
+              <li><strong>crash</strong> – bater / sofrer colisão</li>
+              <li><strong>wake up</strong> – acordar</li>
+              <li><strong>used to / be used to</strong> – costumava / estar acostumado</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>They use bait to attract crabs.</li>
+              <li>The crab pot sinks to the bottom of the sea.</li>
+              <li>The crabs wander into the trap.</li>
+              <li>Most crustaceans have no idea how to leave the crab pot.</li>
+              <li>The seafloor becomes a graveyard of dead crabs.</li>
+              <li>The octopus has problem-solving skills.</li>
+              <li>Its intelligence sets the octopus apart.</li>
+              <li>The octopus can escape from the boat.</li>
+              <li>It sprays ink to escape.</li>
+              <li>I sleep six hours every night.</li>
+              <li>Bad sleep affects my decisions and my mood.</li>
+              <li>I block the trading app to avoid doing it at midnight.</li>
+              <li>I used to take a nap after lunch.</li>
+              <li>If you are used to taking a nap, it is difficult to work without it.</li>
+              <li>I crashed my car because I was sleeping.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>I have no idea x I don’t have an idea:</strong> o professor chamou atenção para o fato de que, com o verbo <em>have</em>, é muito comum usar <strong>no</strong> em vez de <strong>not</strong>. Ex.: <em>I have no idea</em>, <em>I have no time</em>.</li>
+              <li><strong>Set him apart x set it apart:</strong> quando você falou sobre o polvo, o professor corrigiu o pronome. Como <em>octopus</em> é tratado como coisa/animal nesse contexto, o mais natural foi usar <strong>it</strong>.</li>
+              <li><strong>Wander:</strong> o professor explicou que a palavra pode ser pensada como <em>walk</em>, mas muitas vezes com a nuance de “vagar” ou “andar sem direção definida”.</li>
+              <li><strong>Poaching:</strong> houve uma explicação importante de contexto, porque não era só “armadilha”, mas a ideia de pesca/caça ilegal ou roubo ligado aos caranguejos.</li>
+              <li><strong>Seafloor:</strong> em vez de tentar explicar sempre com estruturas mais longas, o professor trouxe <strong>seafloor</strong> para variar o vocabulário e deixar sua fala mais natural.</li>
+              <li><strong>Take a nap:</strong> foi reforçado que a estrutura natural é com o verbo <strong>take</strong>. Ex.: <em>take a nap</em>.</li>
+              <li><strong>Be used to:</strong> você tentou construir a frase com <em>used to making a nap</em>, e o professor corrigiu a lógica, mostrando que aqui a ideia era “estar acostumado a”, com estrutura diferente.</li>
+              <li><strong>Shoulder:</strong> quando você quis falar “acostamento”, o professor trouxe <strong>shoulder</strong> como referência mais natural.</li>
+              <li><strong>Rested:</strong> foi explicado como uma forma útil para dizer “descansado” depois de dormir.</li>
+              <li><strong>Mood x humor:</strong> o professor puxou a palavra <strong>mood</strong> para falar do estado emocional afetado por dormir mal.</li>
+              <li><strong>Sleep hygiene:</strong> apareceu como expressão importante para falar de hábitos de sono saudáveis, não apenas como tradução literal de “higiene”.</li>
+              <li><strong>Under control:</strong> o professor usou essa expressão para falar de vício, hábitos e situações que estão ou não sob controle.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <a
+              class="media-btn"
+              href="https://youtu.be/m-9HAXfJzCU"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">60%</span></td>
+                <td class="talk-time">~36 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Waine</span></td>
+                <td><span class="talk-percent">40%</span></td>
+                <td class="talk-time">~24 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
